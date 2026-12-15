@@ -45,3 +45,7 @@ void rusiuoti(list<Studentas>& studentai, int budas){
     else if(budas == 2) studentai.sort(palygintiPagalVarda);
     else                studentai.sort(palygintiPagalPavarde);
 }
+string bibliotekos_info(){
+    return "studentai.dll v3.0 (klases Zmogus, Studentas ir pagalbines funkcijos)";
+}
+string bibliotekos_info();

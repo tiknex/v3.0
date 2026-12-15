@@ -9,6 +9,10 @@
 #include <ctime>
 #include <chrono>
 #include <type_traits>
+#ifdef _WIN32
+#include <windows.h>
+#include <shlobj.h>      // IsUserAnAdmin()
+#endif
 #include "zmogus.h"
 #include "studentas.h"
 #include "funkcijos.h"
@@ -26,7 +30,6 @@ int pasirinkti_strategija(){
     }
     return strategija;
 }
-// Parodo, kad veikia visi "Rule of three" metodai ir operatoriai >> bei <<
 void rule_of_three_demo(){
     cout<<"\n=== Ivesties operatorius >> (is teksto, kaip is failo eilutes) ==="<<endl;
     istringstream eilute("Jonas Jonaitis 8 9 7 10 9");
@@ -59,29 +62,29 @@ void rule_of_three_demo(){
     cout<<"Iseinant is sios funkcijos, A, B ir C sunaikinami - iskvieciamas destruktorius."<<endl;
 }
 
-// Parodo, kad Zmogus yra abstrakti klase, o Studentas - is jos isvestine klase
+
 void zmogus_demo(){
     cout<<"\n=== Ar Zmogus yra abstrakti klase? ==="<<endl;
     cout<<"is_abstract<Zmogus>:    "<<(is_abstract<Zmogus>::value ? "taip" : "ne")<<endl;
     cout<<"is_abstract<Studentas>: "<<(is_abstract<Studentas>::value ? "taip" : "ne")<<endl;
 
     // Zmogus zmogus;   // <- atkomentavus sia eilute programa NESUSIKOMPILIUOS:
-                   //    "cannot declare variable 'zmogus' to be of abstract type 'Zmogus'"
+                  
     cout<<"Zmogus objekto sukurti negalima (eilute 'Zmogus zmogus;' main.cpp faile meta kompiliavimo klaida)."<<endl;
 
     cout<<"\n=== Studentas yra Zmogus (paveldejimas) ==="<<endl;
     Studentas A(string("Jonas"), string("Jonaitis"), vector<int>{8, 9, 7, 10}, 9);
-    Zmogus* z = &A;                // rodykle i bazine klase gali rodyti i Studenta
+    Zmogus* z = &A;                
     cout<<"Per Zmogus rodykle: vardas = "<<z->vardas()<<", pavarde = "<<z->pavarde()<<endl;
     cout<<"z->spausdinti(): ";
-    z->spausdinti(cout);           // iskvieciama Studentas::spausdinti (virtualus metodas)
+    z->spausdinti(cout);           
     cout<<endl;
 
     cout<<"\n=== Triju metodu taisykle veikia ir su paveldejimu ==="<<endl;
-    Studentas B(A);                // kopijavimo konstruktorius (kartu kopijuojamas ir Zmogus)
+    Studentas B(A);               
     cout<<"B(A): "<<B<<" adresas: "<<&B<<endl;
     Studentas C;
-    C = A;                         // priskyrimo operatorius (kartu priskiriamas ir Zmogus)
+    C = A;                         
     cout<<"C = A: "<<C<<" adresas: "<<&C<<endl;
     cout<<"A:     "<<A<<" adresas: "<<&A<<endl;
 }
@@ -122,8 +125,8 @@ void programa(string konteinerio_pavadinimas){
     if (budas_ivesti == 1) {
         cout<<"iveskite vienoje eiluteje: vardas pavarde nd1 nd2 ... egzaminas"<<endl;
         cout<<"(pvz.: Jonas Jonaitis 8 9 7 10 9)"<<endl;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');   // isvalom likusi Enter
-        if(!(cin >> A)){                                        // perdengtas ivesties operatorius >>
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');   
+        if(!(cin >> A)){                                        
             cin.clear();
             cout<<"Netinkama ivestis, studentas nepridetas."<<endl;
             continue;
@@ -142,14 +145,14 @@ void programa(string konteinerio_pavadinimas){
             nd.push_back(rand() % 10 + 1);
         }
         int egz = rand() % 10 + 1;
-        A = Studentas(vardas, pavarde, nd, egz);                // kopijavimo priskyrimo operatorius
+        A = Studentas(vardas, pavarde, nd, egz);                
     }
     studentai.push_back(A);
     cout<<"studentas pridetas"<<endl;
     cout<<"Studento objekto adresas atmintyje: "<<&studentai.back()<<endl;
 
     } else if(pasirinkimas == 2){
-        rusiuoti(studentai, 3);   // 3 - pagal pavarde
+        rusiuoti(studentai, 3);  
     if((int)studentai.size() > 100){
         cout<<"Per daug duomenu rodyti ekrane ("<<studentai.size()<<" studentu)."<<endl;
         cout<<"Rezultatai bus issaugoti i faila."<<endl;
@@ -158,7 +161,7 @@ void programa(string konteinerio_pavadinimas){
     cout<<left<<setw(20)<<"Vardas"<<setw(20)<<"Pavarde"<<setw(18)<<"Galutinis(vid.)"<<setw(18)<<"Galutinis(med.)"<<"Adresas"<<endl;
     cout<<string(95, '-')<<endl;
     for(auto& s : studentai){
-        cout<<s<<&s<<endl;         // perdengtas isvesties operatorius << ir objekto adresas
+        cout<<s<<&s<<endl;         
     }
     }
 
@@ -213,7 +216,6 @@ void programa(string konteinerio_pavadinimas){
     }
     size_t viso = studentai.size();
  
-    // kiet - konteineris, kuriame po padalinimo yra kietiakiai
     Konteineris& kiet = padalinti(strategija, studentai, vargsiukai, kietiakiai);
     auto t3 = chrono::high_resolution_clock::now();
     
@@ -317,6 +319,11 @@ void programa(string konteinerio_pavadinimas){
 
 int main() {
     srand(time(0));
+    cout<<"Naudojama biblioteka: "<<bibliotekos_info()<<endl;
+#ifdef _WIN32
+    cout<<"Administratoriaus teises: "<<(IsUserAnAdmin() ? "TAIP" : "NE")<<endl;
+#endif
+    cout<<endl;
 
     int konteineris;
     cout<<"Pasirinkite konteineri: 1 - vector, 2 - list"<<endl;

@@ -123,3 +123,4 @@ void rasyti_i_faila_pagal_pazymi(Konteineris& studentai, string isvesties_failas
 void rusiuoti(vector<Studentas>& studentai, int budas);
  
 void rusiuoti(list<Studentas>& studentai, int budas);
+string bibliotekos_info();
