@@ -1,0 +1,40 @@
+STUDENTAI v3.0 - NAUDOJIMOSI INSTRUKCIJA
+========================================
+
+Programa apskaiciuoja studentu galutini bala (vidurki ir mediana) ir
+padalina studentus i dvi grupes: vargsiukus (galutinis < 5) ir
+kietiakius (galutinis >= 5).
+
+PALEIDIMAS
+- Darbalaukyje spustelkite nuoroda "Studentai" arba
+  Start meniu -> VU -> (Vardas-Pavarde) -> Studentai.
+- Programa paleidziama su administratoriaus teisemis (Windows paklaus
+  patvirtinimo - spauskite "Yes"), nes ji raso failus i savo aplanka.
+
+DARBO EIGA
+1. Pasirinkite konteineri: 1 - vector, 2 - list.
+2. Meniu:
+   1  - prideti studenta (ranka arba sugeneruoti pazymius)
+   2  - rodyti studentu lentele
+   3  - baigti programa
+   4  - sugeneruoti faila su atsitiktiniais studentais
+   5  - nuskaityti studentus is failo
+   6  - padalinti faila i vargsiukus ir kietiakius (su laiko matavimais)
+   7  - nuskaityti is failo ir isvesti galutini pazymi
+   8  - testuoti kelis kartus ir apskaiciuoti laiku vidurki
+   9  - triju metodu taisykles ir operatoriu >> / << demonstracija
+   10 - abstrakcios klases Zmogus demonstracija
+
+PAVYZDYS
+- 4 -> 1 -> 10000 -> stud10000.txt   (sugeneruojamas failas)
+- 6 -> stud10000.txt -> 1 -> 3       (rusiuojama pagal pazymi, 3 strategija)
+- Rezultatai: vargsiukai.txt ir kietiakiai.txt programos aplanke.
+
+PROGRAMOS FAILAI (C:\Program Files\VU\Vardas-Pavarde)
+- studentai.exe  - programa
+- studentai.dll  - biblioteka su klasemis Zmogus, Studentas ir funkcijomis
+- lib*.dll       - C++ bibliotekos
+
+PASALINIMAS
+- Start meniu -> VU -> (Vardas-Pavarde) -> Pasalinti Studentai,
+  arba Settings -> Apps -> Studentai -> Uninstall.
