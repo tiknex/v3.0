@@ -175,3 +175,84 @@ Programa parodo:
 Bandymas sukurti `Zmogus` objektą (atkomentavus eilutę `Zmogus zmogus;` faile `main.cpp`):
 
 ![Kompiliavimo klaida](img/v1.5_klaida.png.png)
+## v3.0: diegimo failas (setup.exe) ir DLL biblioteka
+
+v3.0 sukurta **v1.5 versijos pagrindu** ir įkelta į naują repozitoriją.
+
+### Kas pasikeitė
+
+- Klasės `Zmogus`, `Studentas` ir pagalbinės funkcijos sukompiliuotos į atskirą **biblioteką `studentai.dll`**. Programa `studentai.exe` sukompiliuojama tik iš `main.cpp`, o visa kita ima iš DLL.
+- Programos pradžioje rodoma, kokia biblioteka naudojama ir ar programa paleista su administratoriaus teisėmis.
+- Sukurtas diegimo failas **`setup.exe`** su [Inno Setup](https://jrsoftware.org/isinfo.php) (scenarijus `studentai.iss`).
+- Pridėta naudojimosi instrukcija `instrukcija.txt`. Ji įdiegiama kartu su programa ir pasiekiama per Start meniu.
+
+### Ką daro setup.exe
+
+| Reikalavimas | Kaip realizuota (`studentai.iss`) |
+|---|---|
+| Diegimas į `C:\Program Files\VU\Vakaris-Truska` | `DefaultDirName={autopf}\VU\{#VardasPavarde}` |
+| Nuoroda darbalaukyje | `[Icons]` → `{autodesktop}\Studentai` |
+| Start meniu: VU → Vakaris-Truska | `DefaultGroupName=VU\{#VardasPavarde}` ir `[Icons]` → `{group}\...` |
+| Programa paleidžiama su administratoriaus teisėmis | `[Registry]`: `AppCompatFlags\Layers` → `~ RUNASADMIN` (tas pats kaip „Run this program as an administrator“) |
+| Diegimas su administratoriaus teisėmis | `PrivilegesRequired=admin` |
+| Programos pašalinimas | Start meniu → „Pasalinti Studentai“ arba Settings → Apps |
+
+Administratoriaus teisės programai reikalingos todėl, kad ji rašo failus (`vargsiukai.txt`, `kietiakiai.txt` ir kt.) į savo aplanką `C:\Program Files\...`, o be administratoriaus teisių ten rašyti negalima.
+
+### Įdiegti failai
+
+| Failas | Paskirtis |
+|---|---|
+| `studentai.exe` | programa (meniu, `main.cpp`) |
+| `studentai.dll` | mūsų biblioteka: `Zmogus`, `Studentas`, failų skaitymas, strategijos, rūšiavimas |
+| `libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll` | C++ bibliotekos, be kurių programa neveiktų kompiuteryje be MSYS2 |
+| `instrukcija.txt` | naudojimosi instrukcija |
+
+### Kaip sukurti setup.exe
+
+1. Sukompiliuoti biblioteką ir programą (rezultatas aplanke `dist`):
+   ```
+   .\build.bat
+   ```
+   `build.bat` daro du žingsnius:
+   ```
+   g++ -shared -o dist\studentai.dll zmogus.cpp studentas.cpp funkcijos.cpp -Wl,--out-implib,dist\libstudentai.dll.a
+   g++ main.cpp -Ldist -lstudentai -o dist\studentai.exe
+   ```
+2. Atidaryti `studentai.iss` programoje **Inno Setup Compiler** ir spausti **Build → Compile**.
+3. Rezultatas: `Output\setup.exe`.
+
+### Naudojimosi instrukcija
+
+1. Paleisti `setup.exe` (pridėtas prie release) ir spausti **Next → Install**.
+2. Programą paleisti per darbalaukio nuorodą **Studentai** arba Start meniu → **VU → Vardenis-Pavardenis → Studentai**. Windows paklaus administratoriaus teisių patvirtinimo: spausti **Yes**.
+3. Pasirinkti konteinerį (1 - vector, 2 - list) ir meniu punktą:
+
+| Meniu | Veiksmas |
+|---|---|
+| 1 | pridėti studentą |
+| 2 | rodyti studentų lentelę |
+| 3 | baigti programą |
+| 4 | sugeneruoti failą su atsitiktiniais studentais |
+| 5 | nuskaityti studentus iš failo |
+| 6 | padalinti failą į vargšiukus ir kietiakius (su laiko matavimais) |
+| 7 | nuskaityti iš failo ir išvesti galutinį pažymį |
+| 8 | testuoti kelis kartus ir apskaičiuoti laikų vidurkį |
+| 9 | trijų metodų taisyklės ir operatorių `>>` / `<<` demonstracija |
+| 10 | abstrakčios klasės `Zmogus` demonstracija |
+
+Pavyzdys: `4 → 1 → 10000 → stud10000.txt` sugeneruoja failą, `6 → stud10000.txt → 1 → 3` jį padalina 3 strategija. Rezultatai: `vargsiukai.txt` ir `kietiakiai.txt` programos aplanke.
+
+### Nuotraukos
+
+Diegimas:
+
+![Diegimas](img/diegimas.png)
+
+Nuorodos Start meniu ir darbalaukyje:
+
+![Nuorodos](img/nuorodos.png)
+
+Programa paleista su administratoriaus teisėmis ir naudoja `studentai.dll`:
+
+![Programa](img/programa.png)
